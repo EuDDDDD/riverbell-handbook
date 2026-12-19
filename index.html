@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- © EuDDDDD @shuk3.3 — Bells of Verlen · Riverbell Academy Handbook. Assets are protected; do not unpack or reuse. -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>河鐘學院新生手冊｜Bells of Verlen</title>
+<meta name="description" content="維倫河港城邦・河鐘學院新生手冊 — Riverbell Academy New Student Handbook, Bells of Verlen.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond&text=%E2%80%98%E2%80%99&display=swap">
+<link rel="stylesheet" href="css/hb.css?v=1">
+</head>
+<body>
+<div class="desk" data-eu-bg="desk"></div>
+
+<button class="lang" id="lang" hidden>EN</button>
+<button class="bgm" id="bgm" type="button" aria-pressed="false" aria-label="Music" title="Music">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="note" d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.5 0 1 .1 1.5.4V5.5l10-2v12a2.5 2.5 0 1 1-2.5-2.5c.5 0 1 .1 1.5.4V7.3l-8 1.6v9.6z"/><path class="slash" d="M3.5 3.5l17 17"/></svg>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+<button class="skip" id="skip" hidden>Skip</button>
+
+<!-- 1. envelope -->
+<section class="scene" id="opening">
+  <div class="env" id="env" role="button" tabindex="0" aria-label="open">
+    <div class="op op-back"><img data-eu="open_back" alt=""></div>
+    <div class="op op-flap"><img data-eu="open_flap" alt=""></div>
+    <div class="env-slot"><img data-eu="cover" alt=""></div>
+    <div class="op op-front"><img data-eu="open_front" alt=""></div>
+    <div class="env-front"><img data-eu="env" alt=""></div>
+    <div class="env-flap"><div class="leaf3"><div class="face"><img data-eu="env" alt=""></div></div></div>
+    <div class="env-seal"><img data-eu="seal" alt=""></div>
+  </div>
+  <div class="hint" id="hintEnv"></div>
+  <div class="pick" id="pick"><button data-l="zh">中文</button><button data-l="en">English</button></div>
+</section>
+
+<!-- 2. cover -->
+<section class="scene off" id="cover">
+  <div class="cover-wrap" id="coverWrap"><img class="cover-img" id="coverImg" data-eu="cover" alt=""></div>
+  <div class="hint" id="hintCover"></div>
+</section>
+
+<!-- 3. open handbook -->
+<section class="scene off" id="book">
+  <div class="spread" id="spread">
+    <div class="page l" id="pl"><img class="wm" data-eu="crest_laurel" alt=""><div class="in"></div><div class="no"></div></div>
+    <div class="page r" id="pr"><img class="wm" data-eu="crest_laurel" alt=""><div class="in"></div><div class="no"></div></div>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</section>
+
+<div class="copy">© EuDDDDD @shuk3.3</div>
+
+<script src="js/eupk.js?v=1"></script>
+<script src="js/data.js?v=1"></script>
+<script src="js/hb.js?v=1"></script>
+</body>
+</html>

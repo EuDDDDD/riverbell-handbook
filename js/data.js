@@ -30,7 +30,7 @@ window.HB_DATA = {
     ],
     letter: [
       ['恭喜你成為河鐘學院四年級的一員。這是畢業前的最後一年：上課、社團、考試與舞會，每一刻都在倒數畢業。', 'Congratulations on joining the fourth year at Riverbell Academy. This is your last year before graduation: classes, clubs, exams and balls, each one a step closer to the end.'],
-      ['你是格雷・韋恩的青梅竹馬，身上帶著一只與他成對、總是走得慢一點的懷錶。出身、科系、社團與共同回憶都由你決定。', 'You are Grey Wayne\'s childhood friend, carrying a pocket watch paired with his, one that always runs a little slow. Your background, department, club and shared memories are yours to choose.'],
+      ['你是格雷・韋恩的青梅竹馬，身上帶著一只與他成對、總是走得慢一點的懷錶。出身、科系與社團都由你決定。', 'You are Grey Wayne\'s childhood friend, carrying a pocket watch paired with his, one that always runs a little slow. Your background, department and club are yours to choose.'],
       ['這本手冊收著你需要知道的事：學生證、課程與行事曆、同學名冊、城市導覽，以及聊天指南。', 'This handbook holds what you need: your student card, courses and calendar, the class roster, a guide to the city, and how to start chatting.']
     ],
     sign: ['河鐘學院 教務處', 'Registrar, Riverbell Academy'],

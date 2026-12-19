@@ -462,6 +462,12 @@
   })();
 
   try { if (matchMedia('(hover: none)').matches) document.documentElement.classList.add('tch'); } catch (e) {}
+  /* big screens: the book (and its cover) grow with the window, about 110% on a 1080p screen */
+  function fitZoom() {
+    var z = Math.min(innerHeight * 0.84 / 700, innerWidth * 0.82 / 1100, 1.3);
+    document.documentElement.style.setProperty('--z', (innerWidth > 760 && z > 1.01) ? z.toFixed(3) : 1);
+  }
+  fitZoom(); window.addEventListener('resize', fitZoom);
   /* ---------- events ---------- */
   $('#env').addEventListener('click', openEnvelope);
   $('#env').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); } });

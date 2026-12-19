@@ -707,3 +707,6 @@ html[lang=en] .idform .chips button{font-size:13.5px;padding:6px 9px;letter-spac
   .fk .tbl div{padding:2px 0;line-height:1.45}
   .folk{gap:10px}
 }
+
+/* big screens: scale the book and cover together (set by fitZoom in hb.js) */
+@media (min-width:761px){ #book,#cover{zoom:var(--z,1)} }

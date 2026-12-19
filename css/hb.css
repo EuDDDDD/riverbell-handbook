@@ -685,3 +685,11 @@ html[lang=en] .idform .chips button{font-size:13.5px;padding:6px 9px;letter-spac
 .env>.op{left:-24.561%;top:-59.429%;width:149.708%;height:162.282%}
 .op-flap img{transform-origin:50% 36.816%}
 .env-slot img{top:51%}
+
+/* roster button: beside the name on desktop, under the table on phones */
+.rel-m{display:none}
+@media (max-width:760px){
+  .whead .rel{display:none}
+  .rel-m{display:flex;justify-content:center;margin:16px 0 4px}
+  .rel-m .rel{position:static;margin:0}
+}

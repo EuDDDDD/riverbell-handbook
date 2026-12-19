@@ -463,10 +463,19 @@
 
   try { if (matchMedia('(hover: none)').matches) document.documentElement.classList.add('tch'); } catch (e) {}
   /* big screens: the book (and its cover) grow with the window, about 110% on a 1080p screen */
+  /* Browser zoom from devicePixelRatio: screens run at 100/125/150/175/200…% scaling, and whatever is above that
+     is the page zoom (Brave and some others report a fake outerWidth, so it can't be trusted) */
+  function browserZoom() {
+    var d = window.devicePixelRatio || 1, base = 1, S = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3, 3.5, 4];
+    for (var i = 0; i < S.length; i++) if (S[i] <= d + 0.01) base = S[i];
+    var z = d / base;
+    if (d < 1) z = d;
+    return Math.min(3, Math.max(0.5, Math.round(z * 20) / 20));
+  }
   function fitZoom() {
     /* bz = the browser's own zoom (Ctrl +/-): the size is worked out as at 100%, so zooming in still makes it bigger,
        as long as it fits the window */
-    var bz = (outerWidth && innerWidth) ? Math.min(3, Math.max(0.5, Math.round(outerWidth / innerWidth * 20) / 20)) : 1;
+    var bz = browserZoom();
     var z0 = Math.min(innerHeight * bz * 0.84 / 700, innerWidth * bz * 0.82 / 1100, 1.3);
     var z = Math.min(z0, innerHeight * 0.95 / 700, innerWidth * 0.9 / 1100);
     document.documentElement.style.setProperty('--z', (innerWidth > 760 && z > 1.01) ? z.toFixed(3) : 1);

@@ -61,11 +61,11 @@ html[lang=en] .hint{letter-spacing:.12em;font-style:italic}
 /* ---------- cover ---------- */
 #cover{gap:20px;perspective:2000px}
 .cover-wrap{position:relative;cursor:pointer;transform-origin:0 50%;transform-style:preserve-3d}
-.cover-img{display:block;height:min(72vh,640px);max-width:80vw;width:auto;filter:drop-shadow(0 22px 40px rgba(0,0,0,.65));transition:transform .3s}html:not(.tch) #cover:not(.busy) .cover-wrap:hover .cover-img{transform:translateY(-4px)}
+.cover-img{display:block;height:min(calc(86vh / var(--z,1)),640px);max-width:calc(80vw / var(--z,1));width:auto;filter:drop-shadow(0 22px 40px rgba(0,0,0,.65));transition:transform .3s}html:not(.tch) #cover:not(.busy) .cover-wrap:hover .cover-img{transform:translateY(-4px)}
 
 /* ---------- open book ---------- */
 #book{padding:24px}
-.spread{position:relative;width:min(1100px,94vw);height:min(700px,88vh);display:flex;perspective:2600px}
+.spread{position:relative;width:min(1100px,calc(94vw / var(--z,1)));height:min(700px,calc(92vh / var(--z,1)));display:flex;perspective:2600px}
 .page{flex:1;position:relative;z-index:2;background:var(--paper) radial-gradient(ellipse at 50% 30%,#f6ecd6 0,#ecdcbc 100%);
   color:var(--ink);overflow:hidden}
 .page .in{position:absolute;inset:0;padding:44px 46px 46px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(138,106,60,.5) transparent}

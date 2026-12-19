@@ -15,9 +15,11 @@
     for (var i = 0; i !== s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
     return h || 1;
   }
-  function load(name) {
+  function load(name, n) {
     if (packs[name]) return packs[name];
     var src = window.__PK ? 'data:application/octet-stream;base64,' + window.__PK[name] : BASE + name + '.dat?v=' + VER;
+    /* a download that fails (slow or dropped connection) is tried again a little later, up to 3 times */
+    var retry = function (e) { delete packs[name]; n = (n || 0) + 1; if (n > 3) throw e; return new Promise(function (r) { setTimeout(r, 1500 * n); }).then(function () { return load(name, n); }); };
     packs[name] = fetch(src).then(function (r) {
       if (!r.ok) throw new Error('pack ' + name);
       return r.arrayBuffer();
@@ -33,7 +35,7 @@
         (waits[e[0]] || []).forEach(function (f) { f(urls[e[0]]); });
         delete waits[e[0]];
       });
-    });
+    }).catch(retry);
     return packs[name];
   }
   function get(id) {

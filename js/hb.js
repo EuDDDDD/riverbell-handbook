@@ -464,7 +464,11 @@
   try { if (matchMedia('(hover: none)').matches) document.documentElement.classList.add('tch'); } catch (e) {}
   /* big screens: the book (and its cover) grow with the window, about 110% on a 1080p screen */
   function fitZoom() {
-    var z = Math.min(innerHeight * 0.84 / 700, innerWidth * 0.82 / 1100, 1.3);
+    /* bz = the browser's own zoom (Ctrl +/-): the size is worked out as at 100%, so zooming in still makes it bigger,
+       as long as it fits the window */
+    var bz = (outerWidth && innerWidth) ? Math.min(3, Math.max(0.5, Math.round(outerWidth / innerWidth * 20) / 20)) : 1;
+    var z0 = Math.min(innerHeight * bz * 0.84 / 700, innerWidth * bz * 0.82 / 1100, 1.3);
+    var z = Math.min(z0, innerHeight * 0.95 / 700, innerWidth * 0.9 / 1100);
     document.documentElement.style.setProperty('--z', (innerWidth > 760 && z > 1.01) ? z.toFixed(3) : 1);
   }
   fitZoom(); window.addEventListener('resize', fitZoom);

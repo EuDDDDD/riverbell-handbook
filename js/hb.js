@@ -105,13 +105,14 @@
       R: function () {
         var p = RO.people[S.car.roster || 0];
         var rel = '<a class="rel" href="' + LK.site + '/#relationships" target="_blank" rel="noopener" >' + t(RO.relSub) + ' ' + CHV + '</a>';
+        var relM = '<div class="rel-m">' + rel + '</div>'; // phone: the button sits under the table
         var top = '<div class="who"><div class="whead"><h2><span>' + t(p.full) + (L === 'zh' && p.full[1] !== p.full[0] ? '<small>' + p.full[1] + '</small>' : '') + '</span></h2>' + rel + '</div>' + (p.folk ? '<div class="role">' + t(p.role) + '</div>' : '') + '</div>';
         if (p.folk) {
           return top + RULE + '<div class="folk">' + p.folk.map(function (f) {
             return '<div class="fk"><i data-eu-bg="' + f.img + '"></i><b>' + t(f.n) + '</b><span>' + t(f.role) + '</span>' + rows(f.t) + '</div>';
-          }).join('') + '</div>';
+          }).join('') + '</div>' + relM;
         }
-        return top + RULE + rows(p.t);
+        return top + RULE + rows(p.t) + relM;
       } },
     { id: 'city', tab: ['城市導覽', 'City Guide'], color: '#2f5a4f', center: true,
       L: function () {
@@ -144,7 +145,7 @@
         var tw = MO.town, pt = MO.pet;
         return H(MO.leftTitle, 'More of Verlen', 'ic_compass') + RULE + '<div class="xs">' +
           '<div class="xc">' + thumb(tw.img) + '<div class="xt"><b>' + t(tw.t) + '</b><p>' + t(tw.d) + '</p><div class="xb">' + link(LK.town, t(tw.btn) + ' ' + CHV, 'gbtn') + '</div></div></div>' +
-          '<div class="xc">' + thumb(pt.img) + '<div class="xt"><b>' + t(pt.t) + '</b><p>' + t(pt.d) + '</p><div class="xb">' + link(LK.petWeb, t(pt.web) + ' ' + CHV, 'gbtn') + link(LK.petPC, t(pt.pc) + ' ' + DL, 'gbtn ghost') + '</div></div></div></div>';
+          '<div class="xc">' + thumb(pt.img) + '<div class="xt"><b>' + t(pt.t) + '</b><p>' + t(pt.d) + '</p><div class="xb">' + link(LK.petWeb, t(pt.web) + ' ' + CHV, 'gbtn') + link(LK.petPC, t(pt.pc) + ' ' + DL, 'gbtn') + '</div></div></div></div>';
       },
       R: function () {
         return H(MO.rightTitle, 'Related Sites', 'ic_scope') + RULE + '<div class="xs">' + MO.sites.map(function (s) {

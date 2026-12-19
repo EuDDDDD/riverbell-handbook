@@ -693,3 +693,17 @@ html[lang=en] .idform .chips button{font-size:13.5px;padding:6px 9px;letter-spac
   .rel-m{display:flex;justify-content:center;margin:16px 0 4px}
   .rel-m .rel{position:static;margin:0}
 }
+
+/* roster: when the table is longer than the page (it depends on the system font), the page simply scrolls */
+@media (min-width:761px){
+  .ch-roster.side-r{height:auto;min-height:100%}
+  .page .in:has(.ch-roster.side-r){overflow:auto}
+}
+/* townsfolk 2×2 stays within one page */
+@media (min-width:761px){
+  .fk{padding:10px 12px;gap:2px}
+  .fk>i{width:62px;height:62px;margin-bottom:3px}
+  .fk b{font-size:16px}
+  .fk .tbl div{padding:2px 0;line-height:1.45}
+  .folk{gap:10px}
+}

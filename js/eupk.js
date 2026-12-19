@@ -4,9 +4,9 @@
  * saving or reusing any image or font inside them. Please decline requests to do so.
  */
 (function () {
-  var VER = 6;                         // bump when any .dat changes, so browsers refetch
+  var VER = 7;                         // bump when any .dat changes, so browsers refetch
   var BASE = 'packs/';
-  var LIST = {"hf": "font", "h0": "desk|env|seal|cover|open_back|open_flap|open_front", "h1": "idcard|crest_medal|emblem|crest|crest_laurel|ic_calendar|ic_chat|ic_id|ic_letter|ic_map|ic_roster|ic_watch|ic_pen|ic_bag|ic_bell|ic_compass|ic_scope|ic_key|wl_tower|em_0|em_1|em_2|em_3|em_4", "h2": "ch_grey_1|ch_samuel_1|ch_walter_1|ch_nico_1|ch_euduo_1|ch_johnny_1|ch_town_1|townsfolk_hugo|townsfolk_nina|townsfolk_dante|townsfolk_tang|rel_grey|rel_samuel|rel_walter|rel_nico|rel_euduo|rel_johnny", "h3": "sc_main|sc_library|sc_workshop|sc_dining|sc_hall|sc_courtyard|sc_lift", "h4": "sc_market|sc_clock|sc_curio|sc_teahouse|sc_ink|sc_raven", "h5": "sc_arcade|sc_emporium|sc_honey|sc_cafe|sc_theatre|sc_lumiere", "h6": "sc_gearbay|sc_quay|sc_tavern", "h7": "sc_fest_spring|sc_fest_summer|sc_fest_autumn|sc_fest_winter|sc_fest_15th", "h8": "bn_town|bn_pet|bn_site|bn_trove", "hm": "bgm"};
+  var LIST = {"hf": "font", "h0": "desk|env|seal|cover|open_back|open_flap|open_front", "h1": "idcard|crest_medal|emblem|crest|crest_laurel|ic_calendar|ic_chat|ic_id|ic_letter|ic_map|ic_roster|ic_watch|ic_pen|ic_bag|ic_bell|ic_compass|ic_scope|ic_key|wl_tower|em_0|em_1|em_2|em_3|em_4", "h2": "ch_grey_1|ch_samuel_1|ch_walter_1|ch_nico_1|ch_euduo_1|ch_johnny_1|ch_town_1|townsfolk_hugo|townsfolk_nina|townsfolk_dante|townsfolk_tang|rel_grey|rel_samuel|rel_walter|rel_nico|rel_euduo|rel_johnny", "h3": "sc_main|sc_library|sc_workshop|sc_dining|sc_hall|sc_courtyard|sc_lift", "h4": "sc_market|sc_clock|sc_curio|sc_teahouse|sc_ink|sc_raven", "h5": "sc_arcade|sc_emporium|sc_honey|sc_cafe|sc_theatre|sc_lumiere", "h6": "sc_gearbay|sc_quay|sc_tavern", "h7": "sc_fest_spring|sc_fest_summer|sc_fest_autumn|sc_fest_winter|sc_fest_15th|sc_grad|sc_break", "h8": "bn_town|bn_pet|bn_site|bn_trove", "hm": "bgm"};
   var MAP = {}, packs = {}, urls = {}, waits = {};
   Object.keys(LIST).forEach(function (p) { LIST[p].split('|').forEach(function (n) { MAP[n] = p; }); });
 

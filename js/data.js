@@ -24,8 +24,8 @@ window.HB_DATA = {
   /* ---------- 1. 入學通知 ---------- */
   welcome: {
     poem: [
-      ['蘭瑟河日夜流過維倫，學院大鐘一聲聲敲著，離畢業只剩最後一學年。', 'Day and night the Lancer River flows through Verlen, and the academy\'s great bell tolls on. Only one school year is left before graduation.'],
-      ['他總是「剛好」出現在你經過的地方；\n他精算著帳本，卻替你結清了書錢；\n他嘴上嫌你們平民，眼睛卻一直跟著你；\n他的字寫起來很歪，卻堅持一筆筆練習你的名字；\n她遞來剛出爐的司康，說要分你一半；\n他守在碼頭邊的小館，替所有人留一碗熱湯。', 'He always "just happens" to be wherever you pass;\nhe balances every ledger, yet settles your book bill;\nhe scoffs at you commoners, yet his eyes keep following you;\nhis letters come out crooked, yet he practises your name stroke by stroke;\nshe hands you a scone fresh from the oven and says half is yours;\nhe keeps the little tavern by the quay, saving a hot bowl for everyone.'],
+      ['蘭瑟河日夜流過維倫，學院大鐘一聲聲敲著。', 'Day and night the Lancer River flows through Verlen, and the academy\'s great bell tolls on.'],
+      ['他總是「剛好」出現在你經過的地方；\n他精算著帳本，卻替你結清了書錢；\n他嘴上嫌你們平民，眼睛卻一直跟著你；\n他的字寫起來很歪，卻堅持一筆筆練習你的名字；\n她遞來剛出爐的司康，說要分你一半；\n他守在碼頭邊的小館，替所有人留一碗熱湯。', 'He always "just happens" to be wherever you pass;\nhe balances every ledger, yet settles your book bill;\nhe scoffs at you commoners, yet his eyes keep following you;\nhis writing is crooked, yet he practises your name stroke by stroke;\nshe hands you a scone fresh from the oven and says half is yours;\nhe keeps the little tavern by the quay, saving a hot bowl for everyone.'],
       ['鐘聲響起⸺\n我們的故事從這裡落筆。', 'The bell rings,\nand our story begins here.']
     ],
     letter: [
@@ -94,12 +94,12 @@ window.HB_DATA = {
       [['10', 'Oct'], ['十月', 'October'], ['10/15 期中考、10/22～28 工藝博覽週成果展', 'Midterms on Oct 15, Craft Exhibition Week Oct 22–28'], 'sc_fest_autumn', ['秋｜工藝博覽週', 'Autumn | Craft Exhibition Week'], ['新舊工坊同場展示，評審結果年年引發爭議。', 'Old and new workshops show side by side, and the judges\' verdicts stir controversy every year.']],
       [['11', 'Nov'], ['十一月', 'November'], ['演講與辯論比賽', 'Speech and debate contests'], 'sc_hall'],
       [['12', 'Dec'], ['十二月', 'December'], ['12/10 期末考、冬季舞會', 'Finals on Dec 10, Winter Ball'], 'sc_fest_winter', ['冬｜鐘聲夜（12/31）', 'Winter | Night of Bells (Dec 31)'], ['郵局與傳信管整夜開放，人們趁著年末寄出積攢一年的心意，其中又以匿名信最受歡迎；午夜時分全城熄燈，大家一同靜聽學院大鐘長鳴十二響，是最適合安靜談心的一晚。', 'The post office and message tubes stay open all night for year-end letters, anonymous ones most of all; at midnight the whole city goes dark to hear the academy\'s great bell toll twelve, a night made for quiet talks.']],
-      [['1', 'Jan'], ['一月', 'January'], ['寒假', 'Winter break'], 'sc_cafe'],
+      [['1', 'Jan'], ['一月', 'January'], ['寒假', 'Winter break'], 'sc_break'],
       [['2', 'Feb'], ['二月', 'February'], ['下學期開學、校外參訪週', 'Spring term begins, field week'], 'sc_workshop'],
       [['3', 'Mar'], ['三月', 'March'], ['3/15 期中考、全校徵文比賽', 'Midterms on Mar 15, school writing contest'], 'sc_library'],
       [['4', 'Apr'], ['四月', 'April'], ['賽船節學院隊選拔、4/20 賽船節', 'Regatta team trials, Regatta Festival on Apr 20'], 'sc_fest_spring', ['春｜賽船節', 'Spring | Regatta Festival'], ['工坊、碼頭與學院各自組隊競賽，優勝隊伍會被抬著遊街。', 'Mills, docks and the academy race their crews, and the winners are carried through the streets.']],
       [['5', 'May'], ['五月', 'May'], ['學院運動會', 'Sports day'], 'sc_courtyard'],
-      [['6', 'Jun'], ['六月', 'June'], ['6/10 期末考、6/20 畢業典禮與畢業舞會', 'Finals on Jun 10, graduation and ball on Jun 20'], 'sc_dining'],
+      [['6', 'Jun'], ['六月', 'June'], ['6/10 期末考、6/20 畢業典禮與畢業舞會', 'Finals on Jun 10, graduation and ball on Jun 20'], 'sc_grad'],
       [['7–8', 'Jul–Aug'], ['七、八月', 'July – August'], ['暑假、7/6 開閘節', 'Summer break, Floodgate Festival on Jul 6'], 'sc_fest_summer', ['夏｜開閘節', 'Summer | Floodgate Festival'], ['夜晚燈船巡行河上，傳說在舊石橋同放一盞紙燈的兩人，感情會長長久久。', 'Lantern boats drift down the river at night, and legend says two people who release one paper lantern from the Old Stone Bridge will stay together.']],
       [['15日', '15th'], ['每月十五', 'Every 15th'], ['光影館學生特映', 'Student screening at Lumière Hall'], 'sc_fest_15th', ['每月十五｜光影館學生特映', 'Every 15th | Student Screening'], ['片目由學院學生票選，選片常引發拉票。', 'The films are chosen by student vote, and campaigning for favorites gets lively.']]
     ]

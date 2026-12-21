@@ -390,12 +390,33 @@
     $('#spread').appendChild(leaf);
     if (fwd) fillPage(pr, p.r, i * 2 + 2); else fillPage(pl, p.l, i * 2 + 1);
     var dur = 720;
-    shade.animate([{ opacity: 0 }, { opacity: .7 }], { duration: dur / 2, fill: 'forwards' });
-    leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(' + (fwd ? -180 : 180) + 'deg)' }], { duration: dur, easing: 'cubic-bezier(.45,.05,.3,1)' })
-      .finished.then(function () {
-        if (fwd) fillPage(pl, p.l, i * 2 + 1); else fillPage(pr, p.r, i * 2 + 2);
-        leaf.remove(); flipping = false; after();
+    /* start turning once the new pictures are drawn (or after a short wait), so nothing pops in mid-turn */
+    imgsReady([back, fwd ? pr : pl], 400).then(function () {
+      shade.animate([{ opacity: 0 }, { opacity: .7 }], { duration: dur / 2, fill: 'forwards' });
+      return leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(' + (fwd ? -180 : 180) + 'deg)' }], { duration: dur, easing: 'cubic-bezier(.45,.05,.3,1)' }).finished;
+    }).then(function () {
+      /* the turned leaf's back already shows the finished page: move it in as is instead of drawing it again (no flash) */
+      var dst = fwd ? pl : pr, inner = $('.in', back);
+      back.classList.remove('flip');
+      dst.replaceChild(inner, $('.in', dst)); inner.scrollTop = 0;
+      $('.no', dst).textContent = fwd ? i * 2 + 1 : i * 2 + 2;
+      initCars(dst); fillId();
+      leaf.remove(); flipping = false; after();
+    });
+  }
+  function imgsReady(roots, max) {
+    var imgs = [];
+    roots.forEach(function (r) { imgs = imgs.concat($$('img[data-eu]', r)); });
+    var wait = Promise.all(imgs.map(function (im) {
+      return new Promise(function (res) {
+        (function check(n) {
+          if (im.complete && im.naturalWidth && im.src) return (im.decode ? im.decode().catch(function () {}) : Promise.resolve()).then(res);
+          if (n > 60) return res();
+          setTimeout(function () { check(n + 1); }, 16);
+        })(0);
       });
+    }));
+    return Promise.race([wait, new Promise(function (res) { setTimeout(res, max); })]);
   }
   function idxOf(id) { var k = -1; CHAPTERS.forEach(function (c, i) { if (c.id === id) k = i; }); return k; }
 

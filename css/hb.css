@@ -751,3 +751,12 @@ button.gbtn{border:0;cursor:pointer;line-height:inherit}
   .xb .gbtn{padding-left:12px;padding-right:12px;font-size:13.5px;letter-spacing:.06em}
   html[lang=en] .xb .gbtn{letter-spacing:.02em}
 }
+
+/* gutter shadow (desktop): one fixed band over the fold, so it stays put while a page turns
+   (the turning leaf used to drop it and it popped back in when the flip ended) */
+@media (min-width:761px){
+  .page.l{box-shadow:0 20px 50px rgba(0,0,0,.6)}
+  .page.r{box-shadow:0 20px 50px rgba(0,0,0,.6)}
+  .spread::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:84px;margin-left:-42px;z-index:6;pointer-events:none;
+    background:linear-gradient(90deg,rgba(90,65,35,0) 0,rgba(90,65,35,.1) 30%,rgba(90,65,35,.26) 50%,rgba(90,65,35,.1) 70%,rgba(90,65,35,0) 100%)}
+}

@@ -378,25 +378,39 @@
     flipping = true;
     var fwd = i > old, leaf = document.createElement('div');
     leaf.className = 'leaf ' + (fwd ? 'fwd' : 'bwd');
-    var front = (fwd ? pr : pl).cloneNode(true); front.removeAttribute('id');
-    $('.in', front).scrollTop = 0;
-    var back = document.createElement('div');
-    back.className = 'page ' + (fwd ? 'l' : 'r') + ' flip';
-    back.innerHTML = '<img class="wm" data-eu="crest_laurel" alt=""><div class="in"></div><div class="no"></div>';
+    var src = fwd ? pr : pl, dstOld = fwd ? pl : pr;
+    /* the turning leaf is built from fresh pages: the front carries the very page being turned (moved, not copied,
+       so its pictures stay drawn), the back the new page. Copies of pictures would lose their short-lived address
+       and blink while they are shown again. */
+    function shell(side) {
+      var d = document.createElement('div');
+      d.className = 'page ' + side;
+      d.innerHTML = '<img class="wm" data-eu="crest_laurel" alt=""><div class="in"></div><div class="no"></div>';
+      EUPK.apply(d); return d;
+    }
+    var front = shell(fwd ? 'r' : 'l');
+    var back = shell(fwd ? 'l' : 'r'); back.classList.add('flip');
     $('.in', back).innerHTML = fwd ? p.l : p.r; $('.no', back).textContent = fwd ? i * 2 + 1 : i * 2 + 2; EUPK.apply(back);
     var shade = document.createElement('div'); shade.className = 'shade';
     front.appendChild(shade);
     leaf.appendChild(front); leaf.appendChild(back);
-    $('#spread').appendChild(leaf);
-    if (fwd) fillPage(pr, p.r, i * 2 + 2); else fillPage(pl, p.l, i * 2 + 1);
     var dur = 720;
-    /* start turning once the new pictures are drawn (or after a short wait), so nothing pops in mid-turn */
-    imgsReady([back, fwd ? pr : pl], 400).then(function () {
+    imgsReady([front, back], 400).then(function () {
+      var cur_in = $('.in', src), keep = cur_in.scrollTop;
+      front.replaceChild(cur_in, $('.in', front)); cur_in.scrollTop = keep;
+      $('.no', front).textContent = $('.no', src).textContent;
+      var fresh = document.createElement('div'); fresh.className = 'in';
+      src.insertBefore(fresh, $('.no', src));
+      $('#spread').appendChild(leaf);
+      if (fwd) fillPage(pr, p.r, i * 2 + 2); else fillPage(pl, p.l, i * 2 + 1);
+      /* the page under the leaf loads while hidden; turn once it is drawn (or after a short wait) */
+      return imgsReady([src], 300);
+    }).then(function () {
       shade.animate([{ opacity: 0 }, { opacity: .7 }], { duration: dur / 2, fill: 'forwards' });
       return leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(' + (fwd ? -180 : 180) + 'deg)' }], { duration: dur, easing: 'cubic-bezier(.45,.05,.3,1)' }).finished;
     }).then(function () {
       /* the turned leaf's back already shows the finished page: move it in as is instead of drawing it again (no flash) */
-      var dst = fwd ? pl : pr, inner = $('.in', back);
+      var dst = dstOld, inner = $('.in', back);
       back.classList.remove('flip');
       dst.replaceChild(inner, $('.in', dst)); inner.scrollTop = 0;
       $('.no', dst).textContent = fwd ? i * 2 + 1 : i * 2 + 2;

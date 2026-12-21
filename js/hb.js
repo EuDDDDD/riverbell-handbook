@@ -49,7 +49,7 @@
   var W = D.welcome, ID = D.idcard, CO = D.courses, RO = D.roster, CI = D.city, CH = D.chat, MO = D.more;
   var CHAPTERS = [
     { id: 'welcome', tab: ['入學通知', 'Welcome'], color: '#7a2f26',
-      L: function () { return H(['入學通知', 'Letter of Admission'], 'Letter of Admission', 'ic_letter') + RULE + '<img class="big strip" data-eu="wl_tower" alt=""><div class="poem">' + W.poem.map(function (p) { return '<p>' + t(p) + '</p>'; }).join('') + '</div>'; },
+      L: function () { return H(['入學通知', 'Letter of Admission'], 'Letter of Admission', 'ic_letter') + RULE + '<button type="button" class="pvcover' + (PV.ready() ? '' : ' soon') + '" data-act="pv"' + (PV.ready() ? '' : ' disabled') + ' aria-label="' + t(W.pv) + '"><img class="big strip" data-eu="wl_pv" alt=""><span class="pvplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.8v12.4L18.6 12z"/></svg></span><span class="pvcap"><b>' + t(W.pv) + '</b><small>' + t(PV.ready() ? W.pvSub : W.pvSoon) + '</small></span></button><div class="poem">' + W.poem.map(function (p) { return '<p>' + t(p) + '</p>'; }).join('') + '</div>'; },
       R: function () {
         return H(['致 河鐘學院新生', 'To Our New Student'], 'To Our New Student', 'ic_pen') + RULE + W.letter.map(function (p) { return P(p); }).join('') + '<div class="sig">' + t(W.sign) + '</div>' +
           '<div class="callout"><img data-eu="emblem" alt=""><div><p>' + t(W.more) + '</p>' + link(LK.site, t(W.moreBtn) + ' ' + CHV) + '</div></div>';
@@ -402,10 +402,10 @@
      pauses while the tab or window is in the background and picks up again on return;
      a tap on the button turns it off and that choice is remembered. */
   var BGM = (function () {
-    var btn = $('#bgm'), au = null, want = true, started = false, away = false, fadeT = null, VOL = 0.35;
+    var btn = $('#bgm'), au = null, want = true, started = false, away = false, hold = false, fadeT = null, VOL = 0.35;
     try { want = localStorage.getItem('hb_bgm') !== 'off'; } catch (e) {}
     function ui() {
-      var on = !!(au && !au.paused && want && !away);
+      var on = !!(au && !au.paused && want && !away && !hold);
       btn.classList.toggle('on', on);
       btn.setAttribute('aria-pressed', want ? 'true' : 'false');
       btn.title = t(want ? ['關閉音樂', 'Music off'] : ['播放音樂', 'Music on']);
@@ -419,7 +419,7 @@
       }, 40);
     }
     function play() {
-      if (!au || !want || away) return ui();
+      if (!au || !want || away || hold) return ui();
       if (!au.paused) return fade(VOL, 600, ui);
       au.volume = 0;
       var p = au.play();
@@ -458,7 +458,48 @@
     setTimeout(load, 600); // fetch in the background after the first screen
     ui();
     window.__bgmUi = ui;
-    return { ui: ui };
+    /* the PV player: music steps aside while it is open, and comes back after (unless the visitor turned it off) */
+    function setHold(v) {
+      hold = v;
+      if (v) stop();
+      else { away = document.hidden; if (started) play(); else ui(); }
+    }
+    return { ui: ui, hold: setHold };
+  })();
+
+  /* ---------- PV player (Vimeo) ----------
+     the link lives in D.links.pv; the player is only built when the button is pressed */
+  var PV = (function () {
+    var box = null, last = null;
+    function src() {
+      var m = String(LK.pv || '').match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?(?:.*[?&]h=([0-9a-f]+))?/i);
+      if (!m) return '';
+      var h = m[2] || m[3];
+      return 'https://player.vimeo.com/video/' + m[1] + '?' + (h ? 'h=' + h + '&' : '') + 'autoplay=1&title=0&byline=0&portrait=0&dnt=1&color=c9a46a';
+    }
+    function open() {
+      var u = src();
+      if (!u || box) return;
+      last = document.activeElement;
+      box = document.createElement('div');
+      box.className = 'pvbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+      box.innerHTML = '<div class="pvfr"><iframe src="' + u + '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="PV"></iframe>' +
+        '<button type="button" class="pvx" aria-label="' + t(W.pvClose) + '" title="' + t(W.pvClose) + '"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>';
+      box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.pvx')) close(); });
+      document.body.appendChild(box);
+      BGM.hold(true);
+      requestAnimationFrame(function () { box.classList.add('on'); box.querySelector('.pvx').focus({ preventScroll: true }); });
+    }
+    function close() {
+      if (!box) return;
+      var b = box; box = null;
+      b.classList.remove('on');
+      setTimeout(function () { b.remove(); }, RM ? 0 : 300);
+      try { window.focus(); } catch (e) {}
+      if (last && last.focus) last.focus({ preventScroll: true });
+      BGM.hold(false);
+    }
+    return { open: open, close: close, isOpen: function () { return !!box; }, ready: function () { return !!src(); } };
   })();
 
   try { if (matchMedia('(hover: none)').matches) document.documentElement.classList.add('tch'); } catch (e) {}
@@ -507,7 +548,8 @@
       S.region = +el.dataset.v;
       $$('[data-act=region]').forEach(function (b) { b.classList.toggle('on', +b.dataset.v === S.region); });
       renderSide('r');
-    } else if (a === 'replay') playOp();
+    } else if (a === 'pv') PV.open();
+    else if (a === 'replay') playOp();
     else if (a === 'opskip') {
       clearTimeout(opTimer); $$('#op .ln').forEach(function (l) { l.classList.add('show'); });
       // phone: one long page, so Skip also jumps down to the commands
@@ -515,6 +557,7 @@
     }
   });
   document.addEventListener('keydown', function (e) {
+    if (PV.isOpen()) { if (e.key === 'Escape') PV.close(); return; }
     if (e.key === 'Escape' && !$('#skip').hidden) { skipping = true; toCover(); skipping = false; }
     if (phase !== 'book' || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
     if (e.key === 'ArrowRight') go(cur + 1);

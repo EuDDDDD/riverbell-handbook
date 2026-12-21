@@ -713,3 +713,34 @@ html[lang=en] .idform .chips button{font-size:13.5px;padding:6px 9px;letter-spac
 .env{width:min(640px,82vw)}
 /* the handbook inside the closed envelope stays hidden until the envelope is opened (it peeked under the bottom edge) */
 .env-slot{opacity:0}
+
+/* ---------- PV cover (入學通知 left page: the banner image is the PV thumbnail) and player ---------- */
+.pvcover{position:relative;display:block;width:100%;margin:6px 0 14px;padding:0;border:0;background:none;cursor:pointer;border-radius:8px;overflow:hidden}
+.pvcover .big.strip{margin:0;object-position:50% 50%;transition:filter .3s,transform .5s}
+.pvcover::after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(14,10,6,.62));}
+.pvcover .pvplay{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;z-index:1;display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ecd09a,#c9a46a 55%,#9c7a45);box-shadow:0 0 0 5px rgba(201,164,106,.28),0 4px 14px rgba(0,0,0,.5);transition:transform .25s}
+.pvcover .pvplay svg{width:26px;height:26px;fill:#241a12;margin-left:3px}
+.pvcap{position:absolute;left:14px;bottom:10px;z-index:1;display:flex;flex-direction:column;gap:2px;text-align:left;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.pvcap b{font-weight:600;font-size:15px;letter-spacing:.14em;color:#e6c68e}
+.pvcap small{font-size:11px;letter-spacing:.08em;color:#efe4cf}
+html[lang=en] .pvcap b{letter-spacing:.05em}
+html[lang=en] .pvcap small{font-style:italic;letter-spacing:.03em}
+html:not(.tch) .pvcover:not(:disabled):hover .big.strip{filter:brightness(1.08);transform:scale(1.02)}
+html:not(.tch) .pvcover:not(:disabled):hover .pvplay{transform:scale(1.08)}
+.pvcover:focus-visible{outline:2px solid #c9a46a;outline-offset:2px}
+.pvcover.soon{cursor:default}
+.pvcover.soon .pvplay{filter:saturate(.4);opacity:.75}
+.pvbox{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(10,8,6,.88);opacity:0;transition:opacity .3s}
+.pvbox.on{opacity:1}
+.pvfr{position:relative;width:min(92vw,calc(84vh * 16 / 9));aspect-ratio:16/9;background:#000;border:1px solid rgba(201,164,106,.55);
+  border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.7);transform:scale(.97);transition:transform .3s}
+.pvbox.on .pvfr{transform:none}
+.pvfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:6px}
+.pvx{position:absolute;top:-46px;right:0;width:34px;height:34px;border-radius:50%;padding:0;cursor:pointer;display:grid;place-items:center;
+  background:rgba(20,17,14,.7);border:1px solid rgba(201,164,106,.6);color:var(--gold)}
+html:not(.tch) .pvx:hover{border-color:var(--gold);background:rgba(20,17,14,.9)}
+.pvx svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+@media (max-width:760px){ .pvcover .pvplay{width:48px;height:48px;margin:-24px 0 0 -24px} .pvcover .pvplay svg{width:22px;height:22px} .pvx{top:-44px} }
+@media (prefers-reduced-motion:reduce){ .pvbox,.pvfr,.pvcover .big.strip,.pvcover .pvplay{transition:none} }

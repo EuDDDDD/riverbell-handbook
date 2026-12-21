@@ -18,7 +18,8 @@ window.HB_DATA = {
     petWeb: 'https://euddddd.github.io/verlen-pets/play/',
     petPC: 'https://github.com/EuDDDDD/the-citizens-of-verlen/releases/latest',
     trove: 'https://eu-workshop.carrd.co',
-    threads: 'https://www.threads.net/@shuk3.3'
+    threads: 'https://www.threads.net/@shuk3.3',
+    pv: 'https://vimeo.com/1257074606' // Vimeo link of the PV (vimeo.com/123456789 or vimeo.com/123456789/abcdef for unlisted)
   },
 
   /* ---------- 1. 入學通知 ---------- */
@@ -35,7 +36,11 @@ window.HB_DATA = {
     ],
     sign: ['河鐘學院 教務處', 'Registrar, Riverbell Academy'],
     more: ['想知道更多維倫的世界觀與角色故事，請到維倫官網查看詳細資訊。', 'For more about Verlen\'s world and its characters\' stories, visit the Verlen official site.'],
-    moreBtn: ['前往維倫官網', 'Visit the official site']
+    moreBtn: ['前往維倫官網', 'Visit the official site'],
+    pv: ['觀看 PV', 'Watch the PV'],
+    pvSub: ['維倫・愛在畢業前', 'Verlen · Before We Graduate'],
+    pvSoon: ['近期上映', 'Coming soon'],
+    pvClose: ['關閉', 'Close']
   },
 
   /* ---------- 2. 學生證 ---------- */

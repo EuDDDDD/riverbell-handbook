@@ -35,6 +35,7 @@
   var BUB = '<svg class="bub" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/><path class="dots" d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg>';
   var DL = '<svg class="chev dl" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 2v9M3 7.5 7 11.5 11 7.5M2.5 14.5h9"/></svg>';
   var CHV = '<svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M3 2.5 8.5 8 3 13.5"/></svg>';
+  var PLAYI = '<svg class="pli" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L18.5 12z"/></svg>';
   var CHVL = '<svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M7 2.5 1.5 8 7 13.5"/></svg>';
   function link(url, label, cls) { return '<a class="' + (cls || 'btn') + '" href="' + url + '" target="_blank" rel="noopener">' + label + '</a>'; }
   /* carousel: slides are html strings */
@@ -149,7 +150,8 @@
       },
       R: function () {
         return H(MO.rightTitle, 'Related Sites', 'ic_scope') + RULE + '<div class="xs">' + MO.sites.map(function (s) {
-          return '<div class="xc">' + thumb(s.img) + '<div class="xt"><b>' + t(s.t) + '</b><p>' + t(s.d) + '</p><div class="xb">' + link(LK[s.url], t(s.btn) + ' ' + CHV, 'gbtn') + '</div></div></div>';
+          return '<div class="xc">' + thumb(s.img) + '<div class="xt"><b>' + t(s.t) + '</b><p>' + t(s.d) + '</p><div class="xb">' + link(LK[s.url], t(s.btn) + ' ' + CHV, 'gbtn') +
+            (s.song && PV.ready('song') ? '<button type="button" class="gbtn" data-act="song">' + t(s.song) + ' ' + PLAYI + '</button>' : '') + '</div></div></div>';
         }).join('') + '</div>';
       } }
   ];
@@ -471,19 +473,23 @@
      the link lives in D.links.pv; the player is only built when the button is pressed */
   var PV = (function () {
     var box = null, last = null;
-    function src() {
+    function src(kind) {
+      if (kind === 'song') {
+        var y = String(LK.song || '').match(/(?:youtu\.be\/|[?&]v=|\/embed\/)([\w-]{11})/);
+        return y ? 'https://www.youtube-nocookie.com/embed/' + y[1] + '?autoplay=1&rel=0&playsinline=1' : '';
+      }
       var m = String(LK.pv || '').match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?(?:.*[?&]h=([0-9a-f]+))?/i);
       if (!m) return '';
       var h = m[2] || m[3];
       return 'https://player.vimeo.com/video/' + m[1] + '?' + (h ? 'h=' + h + '&' : '') + 'autoplay=1&title=0&byline=0&portrait=0&dnt=1&color=c9a46a';
     }
-    function open() {
-      var u = src();
+    function open(kind) {
+      var u = src(kind);
       if (!u || box) return;
       last = document.activeElement;
       box = document.createElement('div');
       box.className = 'pvbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-      box.innerHTML = '<div class="pvfr"><iframe src="' + u + '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="PV"></iframe>' +
+      box.innerHTML = '<div class="pvfr"><iframe src="' + u + '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="' + (kind === 'song' ? 'Theme Song' : 'PV') + '"></iframe>' +
         '<button type="button" class="pvx" aria-label="' + t(W.pvClose) + '" title="' + t(W.pvClose) + '"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>';
       box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.pvx')) close(); });
       document.body.appendChild(box);
@@ -499,7 +505,7 @@
       if (last && last.focus) last.focus({ preventScroll: true });
       BGM.hold(false);
     }
-    return { open: open, close: close, isOpen: function () { return !!box; }, ready: function () { return !!src(); } };
+    return { open: open, close: close, isOpen: function () { return !!box; }, ready: function (k) { return !!src(k || 'pv'); } };
   })();
 
   try { if (matchMedia('(hover: none)').matches) document.documentElement.classList.add('tch'); } catch (e) {}
@@ -548,7 +554,8 @@
       S.region = +el.dataset.v;
       $$('[data-act=region]').forEach(function (b) { b.classList.toggle('on', +b.dataset.v === S.region); });
       renderSide('r');
-    } else if (a === 'pv') PV.open();
+    } else if (a === 'pv') PV.open('pv');
+    else if (a === 'song') PV.open('song');
     else if (a === 'replay') playOp();
     else if (a === 'opskip') {
       clearTimeout(opTimer); $$('#op .ln').forEach(function (l) { l.classList.add('show'); });

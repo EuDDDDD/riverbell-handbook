@@ -19,6 +19,7 @@ window.HB_DATA = {
     petPC: 'https://github.com/EuDDDDD/the-citizens-of-verlen/releases/latest',
     trove: 'https://eu-workshop.carrd.co',
     threads: 'https://www.threads.net/@shuk3.3',
+    song: 'https://youtu.be/9E00txShMo4', // YouTube link of the theme song (youtu.be/ID or youtube.com/watch?v=ID)
     pv: 'https://vimeo.com/1257074606' // Vimeo link of the PV (vimeo.com/123456789 or vimeo.com/123456789/abcdef for unlisted)
   },
 
@@ -37,9 +38,9 @@ window.HB_DATA = {
     sign: ['河鐘學院 教務處', 'Registrar, Riverbell Academy'],
     more: ['想知道更多維倫的世界觀與角色故事，請到維倫官網查看詳細資訊。', 'For more about Verlen\'s world and its characters\' stories, visit the Verlen official site.'],
     moreBtn: ['前往維倫官網', 'Visit the official site'],
-    pv: ['觀看 PV', 'Watch the PV'],
+    pv: ['觀看宣傳 PV', 'Watch the PV'],
     pvSub: ['維倫・愛在畢業前', 'Verlen · Before We Graduate'],
-    pvSoon: ['近期上映', 'Coming soon'],
+    pvSoon: ['即將上映', 'Coming soon'],
     pvClose: ['關閉', 'Close']
   },
 
@@ -207,7 +208,7 @@ window.HB_DATA = {
     town: { img: 'bn_town', t: ['維倫 AI 城邦', 'Verlen AI Town'], d: ['十位維倫居民在城裡自己走動、相遇與交談：用台詞寫好的日常，加上可以「偷看」的 AI 小劇場。', 'Ten residents of Verlen wander the city, meet and talk on their own: scripted everyday moments, plus AI-written scenes you can peek at.'], btn: ['進入城邦', 'Enter the town'] },
     pet: { img: 'bn_pet', t: ['維倫祕密市民（桌寵）', 'The Citizens of Verlen (Desktop Pets)'], d: ['六位維倫市民會悄悄搬進你的電腦桌面：散步、坐下發呆、在整點替你報時。', 'Six residents of Verlen quietly move onto your desktop: they wander, sit and daydream, and chime the hour for you.'], web: ['網頁體驗版', 'Play in browser'], pc: ['PC 完整版下載', 'Download for PC'] },
     sites: [
-      { img: 'bn_site', t: ['維倫官網', 'Bells of Verlen'], d: ['維倫的世界觀、角色故事、開場與桌寵的完整介紹。', 'The full guide to Verlen\'s world, characters, openings and desktop pets.'], url: 'site', btn: ['前往官網', 'Visit the site'] },
+      { img: 'bn_site', t: ['維倫官網', 'Bells of Verlen'], d: ['維倫的世界觀、角色故事、開場與桌寵的完整介紹。', 'The full guide to Verlen\'s world, characters, openings and desktop pets.'], url: 'site', btn: ['前往官網', 'Visit the site'], song: ['聽主題曲', 'Theme Song'] },
       { img: 'bn_trove', t: ['Eu 的百寶屋', 'Eu\'s Treasure Trove'], d: ['作者的作品集：AI 角色聊天、小遊戲與更多作品。', 'The creator\'s portfolio: AI character chats, mini games and more.'], url: 'trove', btn: ['前往百寶屋', 'Visit the trove'] }
     ]
   }

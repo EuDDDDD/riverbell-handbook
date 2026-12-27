@@ -15,7 +15,7 @@ window.HB_DATA = {
     chat: 'https://melting.chat/zh-TW/app/users/Qx0ZBx_BgXpQ',
     persona: 'https://euddddd.github.io/verlen-persona/',
     town: 'https://tinyurl.com/verlen-town',
-    tour: '', // 維倫漫遊（小房子）link; while empty the card shows 即將開放 / Coming soon
+    tour: 'https://euddddd.github.io/wander-verlen/', // 維倫漫遊（小房子）link; while empty the card shows 即將開放 / Coming soon
     petWeb: 'https://euddddd.github.io/verlen-pets/play/',
     petPC: 'https://github.com/EuDDDDD/the-citizens-of-verlen/releases/latest',
     trove: 'https://eu-workshop.carrd.co',

@@ -208,8 +208,8 @@ window.HB_DATA = {
     rightTitle: ['相關網站', 'Related Sites'],
     soon: ['即將開放', 'Coming soon'],
     here: [
+      { img: 'bn_tour', t: ['維倫漫遊', 'Wander Verlen'], d: ['推開小房子的門，帶你漫遊維倫各個角落。', 'Open a little door and wander every corner of Verlen.'], b: [{ url: 'tour', t: ['開始漫遊', 'Start wandering'] }] },
       { img: 'bn_town', t: ['維倫 AI 城邦', 'Verlen AI Town'], d: ['十位居民自己走動、相遇、交談，還能偷看 AI 小劇場。', 'Ten residents wander, meet and talk. Peek at their AI scenes.'], b: [{ url: 'town', t: ['進入城邦', 'Enter the town'] }] },
-      { img: 'bn_tour', t: ['維倫漫遊', 'Wander Verlen'], d: ['推開小房子的門，逛逛書屋、咖啡館與光影館。', 'Step into little houses: a bookshop, a café, a cinema.'], b: [{ url: 'tour', t: ['開始漫遊', 'Start wandering'] }] },
       { img: 'bn_pet', t: ['維倫祕密市民（桌寵）', 'The Citizens of Verlen'], d: ['六位市民搬進你的桌面：散步、發呆、整點報時。', 'Desktop pets that stroll, daydream and chime the hour.'], b: [{ url: 'petWeb', t: ['體驗版', 'Try it'] }, { url: 'petPC', t: ['PC 下載', 'For PC'], ic: 'dl' }] }
     ],
     sites: [

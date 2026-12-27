@@ -15,6 +15,7 @@ window.HB_DATA = {
     chat: 'https://melting.chat/zh-TW/app/users/Qx0ZBx_BgXpQ',
     persona: 'https://euddddd.github.io/verlen-persona/',
     town: 'https://tinyurl.com/verlen-town',
+    tour: '', // 維倫漫遊（小房子）link; while empty the card shows 即將開放 / Coming soon
     petWeb: 'https://euddddd.github.io/verlen-pets/play/',
     petPC: 'https://github.com/EuDDDDD/the-citizens-of-verlen/releases/latest',
     trove: 'https://eu-workshop.carrd.co',
@@ -205,11 +206,16 @@ window.HB_DATA = {
   more: {
     leftTitle: ['維倫的其他角落', 'More of Verlen'],
     rightTitle: ['相關網站', 'Related Sites'],
-    town: { img: 'bn_town', t: ['維倫 AI 城邦', 'Verlen AI Town'], d: ['十位維倫居民在城裡自己走動、相遇與交談：用台詞寫好的日常，加上可以「偷看」的 AI 小劇場。', 'Ten residents of Verlen wander the city, meet and talk on their own: scripted everyday moments, plus AI-written scenes you can peek at.'], btn: ['進入城邦', 'Enter the town'] },
-    pet: { img: 'bn_pet', t: ['維倫祕密市民（桌寵）', 'The Citizens of Verlen (Desktop Pets)'], d: ['六位維倫市民會悄悄搬進你的電腦桌面：散步、坐下發呆、在整點替你報時。', 'Six residents of Verlen quietly move onto your desktop: they wander, sit and daydream, and chime the hour for you.'], web: ['網頁體驗版', 'Play in browser'], pc: ['PC 完整版下載', 'Download for PC'] },
+    soon: ['即將開放', 'Coming soon'],
+    here: [
+      { img: 'bn_town', t: ['維倫 AI 城邦', 'Verlen AI Town'], d: ['十位居民自己走動、相遇、交談，還能偷看 AI 小劇場。', 'Ten residents wander, meet and talk. Peek at their AI scenes.'], b: [{ url: 'town', t: ['進入城邦', 'Enter the town'] }] },
+      { img: 'bn_tour', t: ['維倫漫遊', 'Wander Verlen'], d: ['推開小房子的門，逛逛書屋、咖啡館與光影館。', 'Step into little houses: a bookshop, a café, a cinema.'], b: [{ url: 'tour', t: ['開始漫遊', 'Start wandering'] }] },
+      { img: 'bn_pet', t: ['維倫祕密市民（桌寵）', 'The Citizens of Verlen'], d: ['六位市民搬進你的桌面：散步、發呆、整點報時。', 'Desktop pets that stroll, daydream and chime the hour.'], b: [{ url: 'petWeb', t: ['體驗版', 'Try it'] }, { url: 'petPC', t: ['PC 下載', 'For PC'], ic: 'dl' }] }
+    ],
     sites: [
-      { img: 'bn_site', t: ['維倫官網', 'Bells of Verlen'], d: ['維倫的世界觀、角色故事、開場與桌寵的完整介紹。', 'The full guide to Verlen\'s world, characters, openings and desktop pets.'], url: 'site', btn: ['前往官網', 'Visit the site'], song: ['聽主題曲', 'Theme Song'] },
-      { img: 'bn_trove', t: ['Eu 的百寶屋', 'Eu\'s Treasure Trove'], d: ['作者的作品集：AI 角色聊天、小遊戲與更多作品。', 'The creator\'s portfolio: AI character chats, mini games and more.'], url: 'trove', btn: ['前往百寶屋', 'Visit the trove'] }
+      { img: 'bn_site', t: ['維倫官網', 'Bells of Verlen'], d: ['世界觀、角色故事、開場與桌寵的完整介紹。', 'The full guide to the world, characters and openings.'], b: [{ url: 'site', t: ['前往官網', 'Visit the site'] }] },
+      { img: 'bn_song', t: ['同名主題曲', 'Theme Song'], d: ['〈Verlen Before We Graduate〉', '"Verlen Before We Graduate"'], b: [{ act: 'song', t: ['聽主題曲', 'Listen'], ic: 'play' }] },
+      { img: 'bn_trove', t: ['Eu 的百寶屋', 'Eu\'s Treasure Trove'], d: ['作者的作品集：AI 角色聊天、小遊戲與更多作品。', 'The creator\'s portfolio: AI characters, mini games and more.'], b: [{ url: 'trove', t: ['前往百寶屋', 'Visit the trove'] }] }
     ]
   }
 };

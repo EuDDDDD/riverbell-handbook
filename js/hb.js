@@ -142,20 +142,21 @@
         }).join('') + '</div>';
       } },
     { id: 'more', tab: ['周邊網站', 'More'], color: '#4f3b2a', fill: true,
-      L: function () {
-        var tw = MO.town, pt = MO.pet;
-        return H(MO.leftTitle, 'More of Verlen', 'ic_compass') + RULE + '<div class="xs">' +
-          '<div class="xc">' + thumb(tw.img) + '<div class="xt"><b>' + t(tw.t) + '</b><p>' + t(tw.d) + '</p><div class="xb">' + link(LK.town, t(tw.btn) + ' ' + CHV, 'gbtn') + '</div></div></div>' +
-          '<div class="xc">' + thumb(pt.img) + '<div class="xt"><b>' + t(pt.t) + '</b><p>' + t(pt.d) + '</p><div class="xb">' + link(LK.petWeb, t(pt.web) + ' ' + CHV, 'gbtn') + link(LK.petPC, t(pt.pc) + ' ' + DL, 'gbtn') + '</div></div></div></div>';
-      },
-      R: function () {
-        return H(MO.rightTitle, 'Related Sites', 'ic_scope') + RULE + '<div class="xs">' + MO.sites.map(function (s) {
-          return '<div class="xc">' + thumb(s.img) + '<div class="xt"><b>' + t(s.t) + '</b><p>' + t(s.d) + '</p><div class="xb">' + link(LK[s.url], t(s.btn) + ' ' + CHV, 'gbtn') +
-            (s.song && PV.ready('song') ? '<button type="button" class="gbtn" data-act="song">' + t(s.song) + ' ' + PLAYI + '</button>' : '') + '</div></div></div>';
-        }).join('') + '</div>';
-      } }
+      L: function () { return H(MO.leftTitle, 'More of Verlen', 'ic_compass') + RULE + xcards(MO.here); },
+      R: function () { return H(MO.rightTitle, 'Related Sites', 'ic_scope') + RULE + xcards(MO.sites); } }
   ];
 
+  /* link cards: a button whose link is still empty shows as "coming soon" */
+  function xbtn(b) {
+    var ic = b.ic === 'dl' ? DL : b.ic === 'play' ? PLAYI : CHV;
+    if (b.act) return PV.ready(b.act) ? '<button type="button" class="gbtn" data-act="' + b.act + '">' + t(b.t) + ' ' + ic + '</button>' : '';
+    return LK[b.url] ? link(LK[b.url], t(b.t) + ' ' + ic, 'gbtn') : '<span class="gbtn soon">' + t(MO.soon) + '</span>';
+  }
+  function xcards(list) {
+    return '<div class="xs">' + list.map(function (s) {
+      return '<div class="xc">' + thumb(s.img) + '<div class="xt"><b>' + t(s.t) + '</b><p>' + t(s.d) + '</p><div class="xb">' + s.b.map(xbtn).join('') + '</div></div></div>';
+    }).join('') + '</div>';
+  }
   function thumb(id) { return '<div class="thumb"><i data-eu-bg="' + id + '"></i><img data-eu="' + id + '" alt=""></div>'; }
   function idCard() {
     var lb = ID.labels;

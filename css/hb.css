@@ -761,3 +761,22 @@ button.gbtn{border:0;cursor:pointer;line-height:inherit}
   .spread::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:96px;margin-left:-48px;z-index:6;pointer-events:none;
     background:linear-gradient(90deg,rgba(90,65,35,0) 0,rgba(90,65,35,.1) 28%,rgba(90,65,35,.36) 50%,rgba(90,65,35,.1) 72%,rgba(90,65,35,0) 100%)}
 }
+
+/* more v4: three cards a page; title and buttons share a row, one line of words below */
+.gbtn.soon{background:rgba(138,106,60,.16);color:#7a6040;box-shadow:inset 0 0 0 1px rgba(138,106,60,.45);cursor:default}
+html:not(.tch) .gbtn.soon:hover{transform:none;box-shadow:inset 0 0 0 1px rgba(138,106,60,.45)}
+.thumb img[data-eu=bn_tour]{object-position:50% 62%}
+.thumb img[data-eu=bn_site]{object-position:50% 12%}
+.thumb img[data-eu=bn_song]{object-position:50% 8%}
+.thumb img[data-eu=bn_trove]{object-position:50% 52%}
+.thumb img[data-eu=bn_pet]{object-position:50% 45%}
+@media (min-width:761px){
+  .xs{gap:12px;min-height:0}
+  .xt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:7px 12px 8px 14px}
+  .xt b{font-size:16px;white-space:nowrap}
+  .xt p{grid-column:1/-1;grid-row:2;margin:4px 0 0;font-size:13px;white-space:nowrap}
+  .xb{flex-wrap:nowrap;gap:6px}
+  .xt .gbtn{padding:6px 12px;font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
+  html[lang=en] .xt .gbtn{letter-spacing:.02em}
+}
+@media (max-width:760px){ .xc .thumb{aspect-ratio:2/1} }

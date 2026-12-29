@@ -441,7 +441,7 @@
      a tap on the button turns it off and that choice is remembered. */
   var BGM = (function () {
     var btn = $('#bgm'), au = null, want = true, started = false, away = false, hold = false, fadeT = null, VOL = 0.35;
-    try { want = localStorage.getItem('hb_bgm') !== 'off'; } catch (e) {}
+    try { want = localStorage.getItem('hb_bgm2') !== 'off'; } catch (e) {}
     function ui() {
       var on = !!(au && !au.paused && want && !away && !hold);
       btn.classList.toggle('on', on);
@@ -476,21 +476,26 @@
         btn.classList.remove('wait');
       });
     }
-    function kick() { // first user gesture anywhere
-      if (started || !want) return; started = true;
+    /* any tap or key: keep trying until it really plays (phones only allow sound once the finger lifts,
+       and the music file may still be downloading on the first tap) */
+    function kick(e) {
+      if (!want || hold || (au && !au.paused) || (e && e.target && btn.contains(e.target))) return;
+      started = true; if (!document.hidden) away = false;
       if (au) play(); else load().then(play);
     }
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
-      want = !want;
-      try { localStorage.setItem('hb_bgm', want ? 'on' : 'off'); } catch (er) {}
+      want = !(want && au && !au.paused); // silent -> on, playing -> off
+      if (!document.hidden) away = false;
+      try { localStorage.setItem('hb_bgm2', want ? 'on' : 'off'); } catch (er) {}
       if (want) { started = true; if (au) play(); else load().then(play); } else stop();
       ui();
     });
-    ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, kick, { capture: true, passive: true }); });
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, kick, { capture: true, passive: true }); });
     function setAway(v) { if (away === v) return; away = v; if (v) stop(); else if (started) play(); }
     document.addEventListener('visibilitychange', function () { setAway(document.hidden); });
-    window.addEventListener('blur', function () { setAway(true); });
+    var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches; // in-app browsers on phones may report no focus
+    window.addEventListener('blur', function () { if (!touch) setAway(true); });
     window.addEventListener('focus', function () { setAway(document.hidden); });
     window.addEventListener('pagehide', function () { setAway(true); });
     setTimeout(load, 600); // fetch in the background after the first screen
